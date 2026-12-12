@@ -3,6 +3,7 @@
 Logi Actions SDK plugin (C#, net10.0) that drives Audacity from Loupedeck / MX Creative Console hardware over Audacity's `mod-script-pipe` scripting module. Windows and macOS. User-facing docs: README.md.
 
 ## Architecture
+
 - `src/AudacityPlugin.cs`: plugin root. Owns the single `AudacityPipeClient`; sets plugin status from its connection state.
 - `src/AudacityApplication.cs`: links the plugin to Audacity (process `Audacity`, bundle `org.audacityteam.audacity`).
 - `src/Actions/AudacityCommand.cs`: all buttons as parameters of one `PluginDynamicCommand`, table-driven (`Defs`). Parameter key = Audacity scripting command id.
@@ -12,6 +13,7 @@ Logi Actions SDK plugin (C#, net10.0) that drives Audacity from Loupedeck / MX C
 - Icons: `src/Images/<name>[-active|-off].png`, 80x80, embedded resources; regenerate with `python tools/make_icons.py src` (needs Pillow).
 
 ## Commands (run from repo root)
+
 - Build: `dotnet build -c Debug`. Side effects: copies `src/package/` into `bin/Debug/`, writes `%LocalAppData%\Logi\LogiPluginService\Plugins\AudacityPlugin.link` and reloads the plugin in Logi Plugin Service.
 - Compile only, no side effects: `dotnet msbuild src/AudacityPlugin.csproj -restore -t:Compile -p:Configuration=Debug -p:SolutionDir=<repo root>/`
 - Always build from the root solution or pass `SolutionDir`. Building `src/AudacityPlugin.csproj` on its own puts intermediates in `src/obj/`, whose generated `.cs` files then break later builds with duplicate-attribute errors (fix: delete `src/obj/`).
@@ -30,6 +32,7 @@ Logi Actions SDK plugin (C#, net10.0) that drives Audacity from Loupedeck / MX C
 - Debug: attach to `LogiPluginService.exe` (`.vscode/launch.json`).
 
 ## Conventions in this codebase
+
 - `this.` on all member access, BCL type names (`String`, `Int32`, `Boolean`), `using` directives inside the namespace, Allman braces, `_camelCase` private fields (all from `.editorconfig`).
 - One class per file; folders by role (`Actions/`, `Adjustments/`, `Pipe/`, `Helpers/`) matching sub-namespaces of `Loupedeck.AudacityPlugin`.
 - Infrastructure is `internal sealed`; SDK-facing action classes are `public`.
@@ -38,6 +41,7 @@ Logi Actions SDK plugin (C#, net10.0) that drives Audacity from Loupedeck / MX C
 - Comments explain why, not what.
 
 ## Audacity scripting facts (checked against Audacity 3.7.9)
+
 - `GetInfo: Type=Tracks Format=JSON` lists one entry per track (stereo = one entry, `channels:2`) with `selected`, `kind` and `volume` as **linear** gain.
 - `SetTrack: Volume=<dB>` sets the **selected** tracks; there is no track index. `SetTrack: Gain=` (pre-3.x name) returns OK but does nothing, and `tools/verify_commands.py` checks command ids only, not parameters.
 - Audacity's JSON doesn't escape backslashes; `TrackListParser` repairs that.
@@ -45,6 +49,7 @@ Logi Actions SDK plugin (C#, net10.0) that drives Audacity from Loupedeck / MX C
 - Only one client can hold the pipe. To probe Audacity while the plugin is loaded, rename `%LocalAppData%\Logi\LogiPluginService\Plugins\AudacityPlugin.link` to `.link.off`, open `loupedeck:plugin/Audacity/reload`, probe, then rename it back and reload.
 
 ## SDK notes
+
 - Use the `logi-sdk` skill; it searches a local copy of the SDK docs.
 - `pluginFolderWin`/`pluginFolderMac` in `LoupedeckPackage.yaml` must match the build output folder (`bin/`), or the plugin won't load.
 - `supportedDevices` names must exist in `Loupedeck.DeviceType` (MX Creative Console is `LoupedeckExtendedFamily`).
