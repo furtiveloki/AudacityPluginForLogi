@@ -51,6 +51,16 @@ jobs:
       - name: Test
         run: dotnet test --project tests/AudacityPlugin.Tests -c Release --no-build
 
+      # Fails on any NuGet package, direct or transitive, with a published advisory (OWASP A06).
+      # Only the test project has packages; the plugin project has none, so audit it here if it gains one.
+      - name: Check for vulnerable NuGet packages
+        shell: pwsh
+        run: |
+          $out = dotnet list tests/AudacityPlugin.Tests package --vulnerable --include-transitive 2>&1 | Out-String
+          $out
+          if ($LASTEXITCODE) { throw "dotnet list package failed" }
+          if ($out -match 'has the following vulnerable packages') { throw "Vulnerable NuGet packages found" }
+
       - name: Package and verify
         shell: pwsh
         run: |
