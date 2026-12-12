@@ -56,7 +56,7 @@ git push origin v{VERSION}
 
 Pushing the tag starts the **Release** workflow. It:
 
-1. Checks that the tagged commit is on `main` and that every check on it passed (job `ci-passed`). It needs `build-and-test` to be present, waits up to 30 minutes for checks still running, and stops if any check failed or was cancelled. Nothing below runs unless this passes
+1. Checks that the tagged commit is on `main` and that every check on it passed (job `ci-passed`). It needs `build-and-test`, `Analyze (csharp)` and `Analyze (actions)` to be present, waits up to 30 minutes for checks still running, and stops if any check failed or was cancelled. Nothing below runs unless this passes
 2. Checks the tag format, both version numbers, the changelog entry, and the release notes file and its title line
 3. Installs Logi Options+ for `PluginApi.dll`, builds in Release and runs the tests
 4. Packs `Audacity-v{VERSION}.lplug4` with the LogiPluginTool version pinned in `dotnet-tools.json`, verifies it and prints its metadata
@@ -115,7 +115,7 @@ The local build writes the plugin `.link` file and reloads the plugin (pass `-p:
 - **"CHANGELOG.md has no entry" or "RELEASE_NOTES ... is missing"**: the file wasn't committed, or its heading or name doesn't use the tag's version.
 - **"The first line of RELEASE_NOTES ... should be" or "still has a placeholder"**: fix the first line, commit and push, then move the tag.
 - **"isn't on main"**: the tag points at a commit never pushed to `main`. Push it, wait for CI, then move the tag.
-- **"No build-and-test check"**: CI never ran on the tagged commit, usually because it wasn't the last commit of a push. Move the tag to the last commit pushed. If the job in `build.yml` was renamed, update `REQUIRED` in `release.yml`.
+- **"No build-and-test check"** (or an `Analyze` check): CI never ran on the tagged commit, usually because it wasn't the last commit of a push. Move the tag to the last commit pushed. If a job in `build.yml` or `codeql.yml` was renamed, update `REQUIRED` in `release.yml`.
 - **"Checks on ... did not pass"**: a CI run on the tagged commit failed or was cancelled. Rerun it if it was flaky; otherwise fix it on `main` and move the tag. Then rerun the Release workflow.
 - **"Installer signature check failed" or "PluginApi.dll not found after install"**: Logitech changed the Options+ installer, its signing certificate, or where it puts Logi Plugin Service. The step prints the installer log on failure. Update `.github/actions/install-pluginapi/action.yml`.
 - **"The package must not contain PluginApi.dll"**: the `PluginApi` reference in `src/AudacityPlugin.csproj` lost `<Private>false</Private>`.

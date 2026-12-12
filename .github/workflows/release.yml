@@ -22,8 +22,8 @@ jobs:
       REPO: ${{ github.repository }}
       TAG: ${{ github.ref_name }}
       # Checks that must be present: a commit without them was never built by CI.
-      # Matches the job id in build.yml.
-      REQUIRED: '["build-and-test"]'
+      # Match the job names in build.yml and codeql.yml.
+      REQUIRED: '["build-and-test", "Analyze (csharp)", "Analyze (actions)"]'
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
