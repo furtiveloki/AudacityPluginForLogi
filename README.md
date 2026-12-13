@@ -62,6 +62,10 @@ Pipes: Windows `\\.\pipe\ToSrvPipe` / `\\.\pipe\FromSrvPipe`; macOS `/tmp/audaci
 
 Download the `.lplug4` from [Releases](https://github.com/furtiveloki/AudacityPluginForLogi/releases) and open it with Logi Options+ or the Loupedeck software. To publish a release, see [docs/release-process.md](docs/release-process.md); changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
