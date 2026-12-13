@@ -30,7 +30,7 @@ jobs:
       # default, and a new release can add rules that fail CI on files nobody changed.
       # rumdl reads .markdownlint.json.
       - name: Run rumdl
-        uses: rvben/rumdl@ba563d6780c6119bd526c869a730b492c1ad54e5 # v0.3.5
+        uses: rvben/rumdl@73309ec4f5dc4a9676f0b0f9ecab2ce8cb7ce714 # v0.4.1
         with:
           version: 0.3.5
           command: check
