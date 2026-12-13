@@ -10,5 +10,17 @@
       "Edit(**/.env)",
       "Edit(**/.env.*)"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "furtiveloki-standards": {
+      "source": { "source": "github", "repo": "furtiveloki/engineering-standards" }
+    },
+    "furtiveloki-plugins": {
+      "source": { "source": "github", "repo": "furtiveloki/claude-plugins" }
+    }
+  },
+  "enabledPlugins": {
+    "engineering-standards@furtiveloki-standards": true,
+    "logi-actions-sdk@furtiveloki-plugins": true
   }
 }
