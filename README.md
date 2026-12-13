@@ -1,8 +1,8 @@
 # Audacity plugin (Logi Actions SDK)
 
-[![Build and test](https://github.com/mrnil/AudacityPluginForLogi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/mrnil/AudacityPluginForLogi/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/mrnil/AudacityPluginForLogi?include_prereleases&sort=semver)](https://github.com/mrnil/AudacityPluginForLogi/releases)
-[![Licence: MIT](https://img.shields.io/github/license/mrnil/AudacityPluginForLogi)](LICENSE)
+[![Build and test](https://github.com/furtiveloki/AudacityPluginForLogi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/furtiveloki/AudacityPluginForLogi/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/furtiveloki/AudacityPluginForLogi?include_prereleases&sort=semver)](https://github.com/furtiveloki/AudacityPluginForLogi/releases)
+[![Licence: MIT](https://img.shields.io/github/license/furtiveloki/AudacityPluginForLogi)](LICENSE)
 ![Platforms: Windows | macOS (untested)](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%28untested%29-blue)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 
@@ -60,7 +60,7 @@ Pipes: Windows `\\.\pipe\ToSrvPipe` / `\\.\pipe\FromSrvPipe`; macOS `/tmp/audaci
 
 ## Releases
 
-Download the `.lplug4` from [Releases](https://github.com/mrnil/AudacityPluginForLogi/releases) and open it with Logi Options+ or the Loupedeck software. To publish a release, see [docs/release-process.md](docs/release-process.md); changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Download the `.lplug4` from [Releases](https://github.com/furtiveloki/AudacityPluginForLogi/releases) and open it with Logi Options+ or the Loupedeck software. To publish a release, see [docs/release-process.md](docs/release-process.md); changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 

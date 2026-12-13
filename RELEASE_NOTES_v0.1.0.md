@@ -40,4 +40,4 @@ Record, Play and Pause light up to show what Audacity is doing, and the buttons 
 - Audacity 3.x with `mod-script-pipe` enabled (tested with Audacity 3.7.9)
 - Logi Options+ or the Loupedeck software
 - Logitech MX Creative Console, or Loupedeck CT, Live or Live S
-- Windows. macOS is supported but hasn't been tested yet: please [report any problems](https://github.com/mrnil/AudacityPluginForLogi/issues)
+- Windows. macOS is supported but hasn't been tested yet: please [report any problems](https://github.com/furtiveloki/AudacityPluginForLogi/issues)
