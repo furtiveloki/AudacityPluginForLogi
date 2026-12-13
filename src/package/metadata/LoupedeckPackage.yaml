@@ -2,8 +2,8 @@ type: plugin4
 name: Audacity
 displayName: Audacity
 version: 0.1.0
-author: mrnil
-copyright: Copyright (c) 2026 mrnil
+author: Furtive Loki
+copyright: Copyright (c) 2026 Furtive Loki
 description: Control Audacity recording, playback, labels, zoom and track gain over mod-script-pipe.
 
 # Names are Loupedeck.DeviceType values; check with `logiplugintool verify` after packing.
